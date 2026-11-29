@@ -1,6 +1,7 @@
 use avian3d::prelude::*;
 use bevy::{
     camera::Exposure,
+    color::palettes::css::*,
     pbr::AtmosphereSettings,
     post_process::bloom::Bloom,
     prelude::*,
@@ -26,11 +27,31 @@ impl Plugin for PlayerPlugin {
     fn build(&self, app: &mut App) {
         app.add_plugins((EnhancedInputPlugin, AhoyPlugins::default()));
         app.add_input_context::<PlayerInput>();
-        app.add_systems(Startup, spawn_player);
+        app.add_systems(Startup, (spawn_player, spawn_ui));
         app.add_observer(capture_cursor);
         app.add_observer(release_cursor);
         app.add_observer(tweak_camera);
     }
+}
+
+fn spawn_ui(mut commands: Commands) {
+    commands.spawn((
+        Node {
+            width: percent(100),
+            height: percent(100),
+            align_items: AlignItems::Center,
+            justify_content: JustifyContent::Center,
+            ..default()
+        },
+        children![(
+            Node {
+                width: px(5),
+                height: px(5),
+                ..default()
+            },
+            BackgroundColor(WHITE.into()),
+        )],
+    ));
 }
 
 fn spawn_player(mut commands: Commands) {
