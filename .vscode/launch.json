@@ -1,0 +1,10 @@
+{
+  "configurations": [
+    {
+      "command": "cargo run",
+      "name": "Build And Run",
+      "request": "launch",
+      "type": "node-terminal"
+    }
+  ]
+}

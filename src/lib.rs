@@ -1,10 +1,8 @@
 use avian3d::prelude::*;
 use bevy::prelude::*;
 
-use crate::character::CharacterControllerPlugin;
-
 mod character;
-use character::spawn::spawn_player;
+use character::PlayerPlugin;
 
 mod window;
 use window::WindowSettingsPlugin;
@@ -15,13 +13,13 @@ impl Plugin for AppPlugin {
     fn build(&self, app: &mut App) {
         app.add_plugins(DefaultPlugins.build().disable::<WindowPlugin>()); // Bevy Default
         app.add_plugins(PhysicsPlugins::default()); // Avian3D
-        app.add_plugins(PhysicsDebugPlugin); // Avian3D Debug
+        // app.add_plugins(PhysicsDebugPlugin);
+
+        app.add_plugins(PlayerPlugin);
+
+        app.add_systems(Startup, setup);
 
         app.add_plugins(WindowSettingsPlugin);
-
-        app.add_plugins(CharacterControllerPlugin);
-
-        app.add_systems(Startup, (setup, spawn_player));
     }
 }
 
@@ -39,14 +37,13 @@ mod tests {
     // Tests here...
 }
 
-fn setup(mut commands: Commands, assets: Res<AssetServer>) {
+fn setup(mut commands: Commands) {
     // Environment
-    commands.spawn((
-        WorldAssetRoot(assets.load("DevMap.glb#Scene0")),
-        Transform::from_rotation(Quat::from_rotation_y(-core::f32::consts::PI * 0.5)),
-        ColliderConstructorHierarchy::new(ColliderConstructor::ConvexHullFromMesh),
-        RigidBody::Static,
-    ));
+    commands.spawn_scene(bsn! {
+        WorldAssetRoot("maps/DevMap.glb#Scene0")
+        RigidBody::Static
+        ColliderConstructorHierarchy::new(ColliderConstructor::ConvexHullFromMesh)
+    });
 
     // Light
     commands.spawn((

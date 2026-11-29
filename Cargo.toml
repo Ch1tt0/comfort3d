@@ -8,23 +8,10 @@ publish = false
 edition = "2024"
 
 [dependencies]
-avian3d = { version = "0.8.0", default-features = false, features = [ 
-  "3d", 
-  "default-collider", 
-  "xpbd_joints", 
-  "collider-from-mesh", 
-  "bevy_scene", 
-  "bevy_picking", 
-  "parallel", 
-  "serialize", 
-  "validate", 
-  "f64", 
-  "parry-f64",
-  "bevy_diagnostic",
-  "diagnostic_ui",
-  "debug-plugin"
-  ]}
+avian3d = { version = "0.8.0", features = [ "bevy_diagnostic", "diagnostic_ui", "debug-plugin" ] }
 bevy = "0.20.1"
+bevy_ahoy = "0.3.0"
+bevy_enhanced_input = "0.27.2"
 serde = "1.0.229"
 # WORK_AROUND: Work around for wasm-bindgen failing on:
 # error: failed to find intrinsics to enable `clone_ref` function.
