@@ -45,6 +45,14 @@ jobs:
           toolchain: nightly
           cache: false # We handle cache on our own.
 
+      - name: Update
+        if: ${{ matrix.os == 'ubuntu-latest' }}
+        run: sudo apt update
+      
+      - name: Upgrade
+        if: ${{ matrix.os == 'ubuntu-latest' }}
+        run: sudo apt upgrade
+
       - name: Install Dependencies # Runs only if the runner OS is ubuntu-latest.
         if: ${{ matrix.os == 'ubuntu-latest' }}
         run: sudo apt-get install g++ mold clang git pkg-config libx11-dev libasound2-dev libudev-dev libxkbcommon-x11-0 libwayland-dev libxkbcommon-dev mesa-vulkan-drivers
