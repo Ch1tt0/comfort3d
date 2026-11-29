@@ -53,6 +53,12 @@ jobs:
         with:
           package-manager-cache: false # Again, we handle cache on our own.
 
+      - name: Update
+        run: sudo apt update
+      
+      - name: Upgrade
+        run: sudo apt upgrade
+
       - name: Install Dependencies
         run: sudo apt-get install g++ mold clang git pkg-config libx11-dev libasound2-dev libudev-dev libxkbcommon-x11-0 libwayland-dev libxkbcommon-dev mesa-vulkan-drivers
 
